@@ -18,7 +18,8 @@
     "test": "node --test",
     "demo": "node examples/relay.js",
     "demo:udp": "node examples/udp-relay.js",
-    "demo:browser": "node examples/browser/server.js"
+    "demo:browser": "node examples/browser/server.js",
+    "test:e2e": "playwright test"
   },
   "engines": {
     "node": ">=20"
@@ -49,5 +50,8 @@
   "bugs": {
     "url": "https://github.com/aadxmxx/vr-input-relay/issues"
   },
-  "homepage": "https://github.com/aadxmxx/vr-input-relay#readme"
+  "homepage": "https://github.com/aadxmxx/vr-input-relay#readme",
+  "devDependencies": {
+    "@playwright/test": "1.66.1"
+  }
 }

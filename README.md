@@ -47,6 +47,24 @@ console.log(receiver.accept(packet)); // null (duplicate)
 
 Run `npm run demo:browser` and open [http://127.0.0.1:8787](http://127.0.0.1:8787) in two browser tabs. Each tab sends real **58-byte binary frames** to the loopback relay and sees the other tab’s simulated headset and hand poses. Toggle tracking loss, pause motion and observe measured local round-trip time. An experimental WebXR option samples supported headsets but is not hardware-tested. The relay is localhost-only and holds no persistent motion data. It is not production networking.
 
+## Optional browser end-to-end smoke test
+
+The browser playground has an optional Playwright test that launches two real Chromium pages
+against an ephemeral loopback port. It checks peer discovery, increasing frame counters, and
+that disabling right-controller tracking on one page is observed by the other page. The test
+collects page errors and closes both browser pages and the relay even when an assertion fails.
+
+This test is not part of the dependency-free runtime or the default `npm test` command. To run it:
+
+```sh
+corepack pnpm@12.31.0 install --frozen-lockfile
+corepack pnpm@12.31.0 exec playwright install chromium
+corepack pnpm@12.31.0 run test:e2e
+```
+
+`@playwright/test` is a development dependency only. The published library still has no runtime
+dependencies; the normal `npm test` suite does not require Playwright or a browser.
+
 ## Native engine examples (preview)
 
 | Target | Includes | Validation |

@@ -50,7 +50,11 @@ async function step(){
     if(res.status===401){sessionInfo=null;throw new Error("Reconnecting…");}
     if(!res.ok) throw new Error("Relay rejected snapshot");
     peers=(await res.json()).peers;total++;
-    by("peers").textContent=peers.length; by("rtt").textContent=(performance.now()-start).toFixed(1);
+    by("peers").textContent=peers.length;
+    by("remote-poses").textContent=peers.map(({id,frame}) =>
+      `${id}: sequence ${frame.sequence}; right controller ${frame.right ? "tracked" : "not tracked"}`
+    ).join(" · ") || "No remote peers";
+    by("rtt").textContent=(performance.now()-start).toFixed(1);
     by("sent").textContent=total;by("status").textContent=activeXR?"XR session active":"Live · simulated tracked poses";
     draw();
   }catch(e){by("status").textContent=e.message;peers=[];by("peers").textContent=0;draw();}

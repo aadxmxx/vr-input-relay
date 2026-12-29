@@ -5,3 +5,5 @@ coverage/
 examples/unity/bin/
 examples/unity/obj/
 *.tgz
+test-results/
+playwright-report/
