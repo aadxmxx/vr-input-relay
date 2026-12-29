@@ -6,7 +6,7 @@
 
 A dependency-free JavaScript library for exchanging headset and controller input in multiplayer VR games. It packs a frame into **58 bytes**, tracks absent controllers explicitly, rejects stale or duplicate packets across sequence wraparound, and provides optional visual pose interpolation.
 
-This is an early open-source prototype, not a complete networking stack. It runs in Node.js and modern browsers without external libraries, and provides a WebXR adapter and TypeScript types. It has not yet been tested on a physical VR headset.
+This is an early open-source prototype, not a complete networking stack. It runs in Node.js and modern browsers without external libraries, and provides a WebXR adapter and TypeScript types. It includes preview receive-side examples for Unity and Unreal and a two-tab browser playground. It has not been validated inside either game engine or on a physical VR headset.
 
 ## Why?
 
@@ -20,6 +20,7 @@ Use Node.js 20 or later. Install directly from GitHub with `npm install github:a
 npm test
 npm run demo
 npm run demo:udp
+npm run demo:browser
 ```
 
 ```js
@@ -41,6 +42,19 @@ const receiver = new InputReceiver();
 console.log(receiver.accept(packet));
 console.log(receiver.accept(packet)); // null (duplicate)
 ```
+
+## Live browser playground
+
+Run `npm run demo:browser` and open [http://127.0.0.1:8787](http://127.0.0.1:8787) in two browser tabs. Each tab sends real **58-byte binary frames** to the loopback relay and sees the other tab’s simulated headset and hand poses. Toggle tracking loss, pause motion and observe measured local round-trip time. An experimental WebXR option samples supported headsets but is not hardware-tested. The relay is localhost-only and holds no persistent motion data. It is not production networking.
+
+## Native engine examples (preview)
+
+| Target | Includes | Validation |
+| --- | --- | --- |
+| [Unity C#](examples/unity) | Native v1 decoder, per-peer sequence filter, WebXR-to-Unity conversion and avatar component | Standalone .NET fixture; Unity Editor and hardware untested |
+| [Unreal C++](examples/unreal) | Native v1 decoder, per-peer sequence filter, centimeter/axis conversion and scene component adapter | C++17 fixture; Unreal Editor and hardware untested |
+
+These are receive-side building blocks; bring your game's own authenticated transport and agreed tracking origin.
 
 ## Protocol v1
 
@@ -69,7 +83,7 @@ Untracked poses are null on decode. Receiver rejects unknown versions, wrong len
 - Use `interpolatePose(a,b,alpha)` to smooth remote visuals between received snapshots. Return null when tracking is missing; hide/fade that device rather than moving a nonexistent controller.
 - Authenticate peers, rate limit, check movement/object permissions on the server and respect user consent. Treat all remote input as untrusted. This library is not encryption, authentication, physics replication or anti-cheat. Do not retain raw motion data by default.
 
-The repository includes unit tests, a simulated reordered-packet demo, and a two-peer UDP loopback demonstration. The WebXR adapter is tested with synthetic frames; real headset interoperability, congestion control and native engine adapters are future work. Feedback from Unreal, Unity, Godot and WebXR developers is welcome.
+The repository includes unit tests, a simulated reordered-packet demo, and a two-peer UDP loopback demonstration. The WebXR adapter is tested with synthetic frames; native decoders and coordinate conversions are tested standalone; full engine and physical headset interoperability, congestion control and production transports remain future work. Feedback from Unreal, Unity, Godot and WebXR developers is welcome.
 
 ## Developer resources
 

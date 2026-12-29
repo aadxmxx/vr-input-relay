@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VR Input Relay | Live playground</title>
+<style>
+:root{color-scheme:dark;font-family:system-ui,sans-serif;background:#101827;color:#e0edf7}
+body{max-width:1000px;margin:auto;padding:28px}h1{margin:8px 0 5px;font-size:2.2rem}p{color:#a5b7cd;line-height:1.5}
+small{letter-spacing:2px;color:#58e9cf}section{display:flex;gap:12px;flex-wrap:wrap;margin:18px 0}.stat{background:#192637;border:1px solid #31455a;padding:16px;border-radius:12px;flex:1;min-width:140px}
+strong{display:block;font-size:1.65em;color:#58e9cf}canvas{width:100%;height:auto;background:#121e2c;border:1px solid #31455a;border-radius:12px}
+button{border:1px solid #3c5969;background:#233b4c;color:#eef7ff;border-radius:8px;padding:10px 18px;cursor:pointer;font:inherit}
+label{display:inline-flex;gap:8px;align-items:center}footer{font-size:.85rem;color:#9aacc0;line-height:1.6}#status{color:#58e9cf}
+</style></head>
+<body>
+<small>INTEROPERABILITY LAB · PROTOCOL V1</small>
+<h1>VR Input Relay</h1>
+<p>Open two tabs. Each simulated headset sends its actual binary pose snapshots to the same local relay. See peer motion, tracking loss and network round-trip time.</p>
+<section><div class="stat">Payload<strong>58 B</strong>per accepted snapshot</div><div class="stat">Remote peers<strong id="peers">0</strong>connected</div><div class="stat">Round trip<strong id="rtt">—</strong>milliseconds</div><div class="stat">Frames sent<strong id="sent">0</strong>accepted</div></section>
+<canvas id="scene" width="1000" height="490" aria-label="Local and remote player head and hand pose visualization"></canvas>
+<section><label><input id="tracking" type="checkbox" checked> Right controller tracked</label><label><input id="moving" type="checkbox" checked> Simulate movement</label><button id="xr" hidden>Enter VR (experimental)</button></section>
+<p id="status" role="status">Connecting…</p>
+<footer>Loopback only; no telemetry or recorded motion. The simulated browser mode works without a headset. An optional WebXR session requires an XR-capable browser and consent; physical headset operation is not yet verified. This demonstrator is not a production multiplayer transport.</footer>
+<script type="module" src="/demo.js"></script>
+</body></html>

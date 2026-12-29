@@ -31,7 +31,7 @@ The adapter follows the [WebXR Device API](https://www.w3.org/TR/webxr/) and [We
 
 ## Unity and Unreal
 
-The wire format in the README is independent of engine. Use little-endian integer readers and convert from your engine's units/handedness to the shared reference space. For Unreal's centimeter convention, convert positions into meters before encoding. For both engines, align axis and rotation conventions explicitly: do not simply swap quaternion components without verifying the coordinate transform. The repository currently does not ship C# or C++ adapters; interoperability contributions are welcome.
+The wire format in the README is independent of engine. Use little-endian integer readers and convert from your engine's units/handedness to the shared reference space. For Unreal's centimeter convention, convert positions into meters before encoding. For both engines, align axis and rotation conventions explicitly: do not simply swap quaternion components without verifying the coordinate transform. Preview receive-side implementations are now available: [Unity C#](../examples/unity) and [Unreal C++](../examples/unreal). Both preserve absent tracking, reject malformed/stale frames, and convert WebXR coordinates to the respective engine basis. The standalone fixtures do not prove the Unity or Unreal integration works inside an engine; test your engine's scene-origin and tracking lifecycle before shipping.
 
 ## Transport decisions
 
@@ -43,6 +43,9 @@ Pose updates are latest-state snapshots. Unreliable or unordered delivery with a
 npm test
 npm run demo
 npm run demo:udp
+npm run demo:browser
 ```
 
 The UDP example creates two peers on the local computer and exchanges real encoded datagrams, including deliberate duplicates and stale packets. This is not an internet or headset test.
+
+The browser playground sends binary snapshots between tabs on a loopback server. It measures local transport round-trip latency, not headset motion-to-photon latency or internet latency.
