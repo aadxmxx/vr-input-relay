@@ -17,6 +17,7 @@ label{display:inline-flex;gap:8px;align-items:center}footer{font-size:.85rem;col
 <section><div class="stat">Payload<strong>58 B</strong>per accepted snapshot</div><div class="stat">Remote peers<strong id="peers">0</strong>connected</div><div class="stat">Round trip<strong id="rtt">—</strong>milliseconds</div><div class="stat">Frames sent<strong id="sent">0</strong>accepted</div></section>
 <canvas id="scene" width="1000" height="490" aria-label="Local and remote player head and hand pose visualization"></canvas>
 <section><label><input id="tracking" type="checkbox" checked> Right controller tracked</label><label><input id="moving" type="checkbox" checked> Simulate movement</label><button id="xr" hidden>Enter VR (experimental)</button></section>
+<p id="remote-poses" aria-live="polite" aria-label="Remote peer controller tracking state">No remote peers</p>
 <p id="status" role="status">Connecting…</p>
 <footer>Loopback only; no telemetry or recorded motion. The simulated browser mode works without a headset. An optional WebXR session requires an XR-capable browser and consent; physical headset operation is not yet verified. This demonstrator is not a production multiplayer transport.</footer>
 <script type="module" src="/demo.js"></script>
