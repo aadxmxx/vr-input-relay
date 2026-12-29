@@ -1,8 +1,12 @@
+<p align="center"><img src="docs/brand.svg" alt="VR Input Relay" width="100%"></p>
+
 # VR Input Relay
+
+[![Tests](https://github.com/aadxmxx/vr-input-relay/actions/workflows/test.yml/badge.svg)](https://github.com/aadxmxx/vr-input-relay/actions/workflows/test.yml) [![License: MIT](https://img.shields.io/badge/license-MIT-2ea44f)](LICENSE) [![Protocol: v1](https://img.shields.io/badge/protocol-v1-287cbb)](docs/protocol.md)
 
 A dependency-free JavaScript library for exchanging headset and controller input in multiplayer VR games. It packs a frame into **58 bytes**, tracks absent controllers explicitly, rejects stale or duplicate packets across sequence wraparound, and provides optional visual pose interpolation.
 
-This is an early open-source prototype, not a complete networking stack. It runs in Node.js and modern browsers without external libraries. It has not yet been tested on a physical VR headset.
+This is an early open-source prototype, not a complete networking stack. It runs in Node.js and modern browsers without external libraries, and provides a WebXR adapter and TypeScript types. It has not yet been tested on a physical VR headset.
 
 ## Why?
 
@@ -10,11 +14,12 @@ VR games often send tracked head and hand poses many times per second. Compact b
 
 ## Quick start
 
-Use Node.js 20 or later. Clone this repository, then run:
+Use Node.js 20 or later. Install directly from GitHub with `npm install github:aadxmxx/vr-input-relay`, or clone this repository and run:
 
 ```sh
 npm test
 npm run demo
+npm run demo:udp
 ```
 
 ```js
@@ -64,7 +69,14 @@ Untracked poses are null on decode. Receiver rejects unknown versions, wrong len
 - Use `interpolatePose(a,b,alpha)` to smooth remote visuals between received snapshots. Return null when tracking is missing; hide/fade that device rather than moving a nonexistent controller.
 - Authenticate peers, rate limit, check movement/object permissions on the server and respect user consent. Treat all remote input as untrusted. This library is not encryption, authentication, physics replication or anti-cheat. Do not retain raw motion data by default.
 
-The repository includes unit tests and a simulated reordered-packet demo. Real headset interoperability, congestion control and engine adapters are future work. Feedback from Unreal, Unity, Godot and WebXR developers is welcome.
+The repository includes unit tests, a simulated reordered-packet demo, and a two-peer UDP loopback demonstration. The WebXR adapter is tested with synthetic frames; real headset interoperability, congestion control and native engine adapters are future work. Feedback from Unreal, Unity, Godot and WebXR developers is welcome.
+
+## Developer resources
+
+- [Integration guide: WebXR, Unreal and Unity](docs/integration.md)
+- [Protocol fixture for cross-language implementations](docs/protocol.md)
+- [Roadmap and open contribution opportunities](docs/roadmap.md)
+- [Security guidance](SECURITY.md)
 
 ## Contributing
 

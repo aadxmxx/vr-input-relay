@@ -1,13 +1,23 @@
 {
   "name": "vr-input-relay",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Compact, transport-independent multiplayer VR input snapshots",
   "type": "module",
   "main": "./src/index.js",
-  "exports": "./src/index.js",
+  "exports": {
+    ".": {
+      "types": "./src/index.d.ts",
+      "import": "./src/index.js"
+    },
+    "./webxr": {
+      "types": "./src/webxr.d.ts",
+      "import": "./src/webxr.js"
+    }
+  },
   "scripts": {
     "test": "node --test",
-    "demo": "node examples/relay.js"
+    "demo": "node examples/relay.js",
+    "demo:udp": "node examples/udp-relay.js"
   },
   "engines": {
     "node": ">=20"
@@ -24,5 +34,17 @@
   "repository": {
     "type": "git",
     "url": "https://github.com/aadxmxx/vr-input-relay.git"
-  }
+  },
+  "types": "./src/index.d.ts",
+  "files": [
+    "src",
+    "docs",
+    "examples",
+    "README.md",
+    "LICENSE"
+  ],
+  "bugs": {
+    "url": "https://github.com/aadxmxx/vr-input-relay/issues"
+  },
+  "homepage": "https://github.com/aadxmxx/vr-input-relay#readme"
 }
