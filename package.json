@@ -1,0 +1,28 @@
+{
+  "name": "vr-input-relay",
+  "version": "0.1.0",
+  "description": "Compact, transport-independent multiplayer VR input snapshots",
+  "type": "module",
+  "main": "./src/index.js",
+  "exports": "./src/index.js",
+  "scripts": {
+    "test": "node --test",
+    "demo": "node examples/relay.js"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "license": "MIT",
+  "keywords": [
+    "vr",
+    "webxr",
+    "openxr",
+    "multiplayer",
+    "networking",
+    "input"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/aadxmxx/vr-input-relay.git"
+  }
+}
